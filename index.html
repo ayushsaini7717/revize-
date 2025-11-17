@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umbrella Customizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main id="appContainer">
+        <div id="leftPanel">
+
+            <div id="mainLoader" class="loader-area hidden">
+                <img id="mainLoaderIcon" src="assets/loader_icon.svg" alt="Loading...">
+            </div>
+
+            <img id="uploadedLogo" src="" class="hidden" alt="Logo Preview">
+            <img id="umbrellaImage" src="assets/Blue umbrella.png" alt="Customizable Umbrella">
+        </div>
+
+        <div id="rightPanel">
+            <h1>Custom Umbrella</h1>
+
+            <div id="colorSwatches">
+                <div class="color-swatch selected" data-color="blue"></div>
+                <div class="color-swatch" data-color="pink"></div>
+                <div class="color-swatch" data-color="yellow"></div>
+            </div>
+
+            <h3>Customize your umbrella</h3>
+            <h5>Upload a logo for a quick preview.</h5>
+            <p class="file-info">.png and .jpg files only. Max file size is 5MB.</p>
+
+            <input type="file" id="logoFileInput" accept=".png, .jpg, .jpeg" class="hidden">
+
+            <button id="uploadButton">
+                <img id="uploadIcon" src="assets/upload_icon.svg" alt="Upload Icon">
+                Upload Logo
+            </button>
+
+            <div id="fileStatusBox" class="hidden">
+                <img id="fileStatusIcon" src="assets/loader_icon.svg" class="file-icon" alt="File Status"> 
+                <span id="fileNameDisplay"></span>
+                <button id="removeFileButton">
+                    <img height="20px" width="20px" src="assets/cross.png" alt="Remove File">
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

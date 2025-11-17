@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: rgb(207, 221, 230);
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#appContainer {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#leftPanel {
+    width: 50vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#umbrellaImage {
+    width: 70%;
+    height: 70%;
+    transition: opacity 0.5s ease-in-out; 
+}
+
+#uploadedLogo {
+    position: absolute;
+    left: 50%;
+    bottom: 15%;
+    transform: translateX(-50%);
+    max-width: 15%;
+    z-index: 10;
+    transition: opacity 0.5s ease-in-out; 
+}
+
+#mainLoader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+}
+
+#mainLoaderIcon {
+    width: 60px;
+    height: 60px;
+    transform-origin: center;
+}
+
+@keyframes spin-loop {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.spin-active {
+    animation: spin-loop 1s linear infinite; 
+}
+
+#rightPanel {
+    width: 50vw;
+}
+
+#rightPanel h1 {
+    font-size: 4vw;
+}
+
+#colorSwatches {
+    display: flex;
+    gap: 1vw;
+    margin-top: 4vh;
+    cursor: pointer;
+}
+
+.color-swatch {
+    width: 2vw;
+    height: 2vw;
+    background: gray;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+
+.color-swatch[data-color="blue"] { background: rgb(82, 175, 237); }
+.color-swatch[data-color="pink"] { background: rgb(246, 175, 188); }
+.color-swatch[data-color="yellow"] { background: rgb(237, 237, 72); }
+
+.color-swatch.selected {
+    border-color: #333;
+}
+
+#rightPanel h3 {
+    margin-top: 4vh;
+    font-size: 2vw;
+}
+
+#rightPanel h5 {
+    margin-top: 1vh;
+    font-size: 1.5vw;
+}
+
+.file-info {
+    font-size: 1.2vw;
+    color: #555;
+    margin-top: 1vh;
+}
+
+#uploadButton {
+    margin-top: 4vh;
+    padding: 1.5vh 3vw;
+    background: rgb(82, 175, 237); 
+    color: white;
+    border: none;
+    border-radius: 0.6vw;
+    font-size: 1.5vw;
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out; 
+}
+
+#uploadIcon {
+    filter: invert(1); 
+}
+
+#fileStatusBox {
+    margin-top: 4vh;
+    padding: 1.2vh 1.5vw;
+    display: flex;
+    align-items: center;
+    background: #eee;
+    border-radius: 0.6vw;
+    width: 33vw;
+    border: 1px solid transparent;
+    transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+}
+
+.file-icon {
+    width: 2vw;
+    margin-right: 1vw;
+}
+
+#fileNameDisplay {
+    flex: 1;
+    font-size: 1.2vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#removeFileButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
